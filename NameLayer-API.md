@@ -22,6 +22,7 @@ In response to this the server will send a NameLayer group info packet.
 {
   "type": "nl-groupinfo",
   "identifier": "UNIQUE_IDENTIFIER",
+  "group": "Hjaltland"
 }
 ```
 
