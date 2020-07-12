@@ -1,6 +1,5 @@
 # WIP WIP WIP
 
-
 ### NameLayer General info
 
 Requests general group information.
@@ -10,6 +9,7 @@ In response to this the server will send a NameLayer info packet.
 {
   "type": "nl-info",
   "identifier": "UNIQUE_IDENTIFIER"
+  "subscribe_invites": "true"
 }
 ```
 
@@ -352,6 +352,7 @@ Will be sent in reply to TODO info packet.
 Will be sent in reply to TODO group info packet. The members, blacklist and open_invites sections will only include the players with ranks you have listing permissions for.
 If a rank does not specify a parent, it is either the root node if it is not a blacklist rank or inheriting from the default non-member type if it is a blacklist rank.
 The permissions section will always contain at least the permissions for the players own rank, but only more if the player has sufficient permission.
+Action_log will only be included if you have permission to see it.
 ```
 {
   "type": "nl-groupinforeply",
@@ -422,6 +423,17 @@ The permissions section will always contain at least the permissions for the pla
        "permissions": ["CHAT"]
     },
     ...
+  },
+  action_log:
+  {
+    {
+       "time": "1543456000" //UNIX in ms
+       "type": "Invite",
+       "player": "Frensin",
+       "rank": "Owner",
+       "cause": "Maxopoly"
+    },
+    ...
   }
 }
 ```
@@ -469,5 +481,30 @@ Sent for groups you have subscribed to
   "player": "Frensin",
   "rank": "Owner"
   "cause": "Maxopoly"
+}
+```
+
+### Invite received
+
+Sent when you are subscribed to group invitations and invited to a group
+
+```
+{
+  "type": "nl-invitereceived",
+  "group": "Hjaltland",
+  "rank": "Owner"
+  "auto_accepted": "true"
+}
+```
+
+### Invite revoked
+
+Sent when you are subscribed to group invitations and an invite for you is revoked
+
+```
+{
+  "type": "nl-inviterevoked",
+  "group": "Hjaltland",
+  "rank": "Owner"
 }
 ```
