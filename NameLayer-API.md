@@ -288,6 +288,28 @@ In response to this the server will send a NameLayer confirmation packet.
 }
 ```
 
+### NameLayer Subscribe updates
+Subscribes to group changes, which will be sent in group change packets
+Will be replied to with a subscribed group packet
+```
+{
+  "type": "nl-subscribe",
+  "identifier": "UNIQUE_IDENTIFIER",
+  "groups": ["Hjaltand", "Falstadt", "VRA"]
+}
+```
+
+### NameLayer Unsubscribe updates
+Unsubscribes from group changes packets for certain groups
+Will be replied to with a subscribed group packet
+```
+{
+  "type": "nl-unsubscribe",
+  "identifier": "UNIQUE_IDENTIFIER",
+  "groups": ["Hjaltand", "Falstadt", "VRA"]
+}
+```
+
 
 ---
 
@@ -419,5 +441,33 @@ Message is individual to the type of request made and may provide additional inf
   "identifier": "UNIQUE_IDENTIFIER",
   "result": "SUCCESS",
   "message": "All good",
+}
+```
+
+
+### Subscribed group packet
+
+Sent in reply to subscribing/unsubscribing from groups
+
+```
+{
+  "type": "nl-subscribereply",
+  "identifier": "UNIQUE_IDENTIFIER",
+  "groups": ["Mir","AoN"]
+}
+```
+
+### Group update
+
+Sent for groups you have subscribed to
+
+```
+{
+  "type": "nl-groupsub",
+  "group": "Hjaltland",
+  "change_type": "invite_player",
+  "player": "Frensin",
+  "rank": "Owner"
+  "cause": "Maxopoly"
 }
 ```
